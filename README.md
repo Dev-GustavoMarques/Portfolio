@@ -28,5 +28,4 @@ npm run curriculo  # refaz o PDF e o curriculo.md (precisa de Python e reportlab
 | `public/portfolio.pdf` | Meu currículo em PDF (botão de download no site) |
 | `public/projetos/` | Capturas de tela dos projetos |
 | `curriculo.md` | Meu currículo em texto Markdown |
-| `FERRAMENTAS.md` e `.claude/skills/` | Ferramentas de design para agentes de IA |
 | `LEIAME.md` | Explicação de como o projeto funciona e onde editar |
