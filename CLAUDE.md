@@ -21,6 +21,7 @@ repositório ("no perfil" ou "no site").
 | `index.html` | Ponto de entrada do Vite (não é mais o site; não apagar) |
 | `public/portfolio.pdf` | Currículo para enviar, uma página (o site tem um botão que o baixa) |
 | `curriculo.md` | Currículo em Markdown, gerado (não editar à mão) |
+| `FERRAMENTAS.md` e `.claude/skills/` | Ferramentas de design (ler as ressalvas antes de usar) |
 | `LEIAME.md` | Como rodar o projeto e onde editar |
 | `README.md` | Descrição curta do repositório (não é currículo) |
 
