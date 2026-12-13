@@ -12,7 +12,7 @@ export const perfil = {
   // Frase grande da primeira tela e o parágrafo logo abaixo dela
   chamada: 'Construo aplicações web com React.',
   apresentacao:
-    'Estudante de Engenharia de Software e técnico de hardware. Busco estágio em desenvolvimento: back-end, front-end ou IA.',
+    'Estudante de Engenharia de Software e técnico de hardware. Busco estágio em desenvolvimento de software.',
   subtitulo: 'Estudante de Engenharia de Software em São Luís',
   // Para mostrar uma foto em "Sobre mim": coloque o arquivo em public/ e escreva '/foto.jpg'
   foto: null,
@@ -23,7 +23,7 @@ export const perfil = {
 }
 
 // Aparece no topo do bloco "Objetivo" do currículo
-export const cargoAlvo = 'Estágio em desenvolvimento (back-end, front-end ou IA)'
+export const cargoAlvo = 'Desenvolvimento de Software'
 
 // Bloco "Objetivo" do PDF e do curriculo.md
 export const objetivo =
@@ -66,7 +66,7 @@ export const contatos = [
 export const sobre = [
   'Comecei Engenharia de Software na Uniceuma em agosto de 2026. Estudo programação em Python e desenvolvimento web, e quero me aprofundar em back-end e IA.',
   'Desde abril de 2025 trabalho como técnico de hardware na JR Games e Infor: conserto controles de videogame, notebooks e computadores, atendo clientes e acompanho as ordens de serviço até a entrega.',
-  'Busco estágio em desenvolvimento, seja back-end, front-end ou IA: presencial ou híbrido em São Luís, ou remoto.',
+  'Busco estágio em desenvolvimento de software: presencial ou híbrido em São Luís, ou remoto.',
 ]
 
 export const experiencia = {

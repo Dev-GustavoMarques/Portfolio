@@ -9,7 +9,7 @@ São Luís – MA
 
 ## Objetivo
 
-**Cargo alvo:** Estágio em desenvolvimento (back-end, front-end ou IA)
+**Cargo alvo:** Desenvolvimento de Software
 
 Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro estágio presencial ou híbrido em São Luís, ou remoto, para aplicar esses conhecimentos em projetos reais.
 
