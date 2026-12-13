@@ -32,6 +32,8 @@ Tudo aqui é público: nunca incluir RA, senhas, tokens, documentos ou arquivos 
   criar branch, commitar e abrir pull request.
 - Mensagens de commit no imperativo e em português: `Atualiza a experiência no portfólio`.
 - Um pull request por assunto, com descrição do que mudou.
+- Toda alteração no repositório (arquivos, estrutura, comandos, links) exige conferir e atualizar o
+  `README.md` no mesmo PR.
 
 ## Regra principal: uma informação muda, site, PDF e Markdown mudam
 
