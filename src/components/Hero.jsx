@@ -1,42 +1,19 @@
-// Primeira tela: nome, cargo e um "leitor" com três números do currículo.
-// Animação principal (só CSS, veja styles.css): os três indicadores "ligam" um por vez,
-// com um brilho âmbar que se apaga, como um painel sendo inicializado.
-import { perfil, certificacoes } from '../data/curriculo.js'
-import { projetos } from '../data/projetos.js'
+// Primeira tela: uma frase grande, um parágrafo curto e dois botões.
+import { perfil } from '../data/curriculo.js'
 
 export default function Hero() {
-  // Os números vêm dos dados; nada é digitado à mão aqui. Ao adicionar uma certificação ou
-  // um projeto nos arquivos de dados, o indicador correspondente sobe sozinho.
-  const indicadores = [
-    { rotulo: 'Experiência desde', valor: perfil.experienciaDesde },
-    { rotulo: 'Certificações', valor: String(certificacoes.length).padStart(2, '0') },
-    { rotulo: 'Projetos', valor: String(projetos.length).padStart(2, '0') },
-  ]
-
   return (
-    <section className="hero" id="inicio" aria-labelledby="nome">
-      <div>
-        <h1 id="nome">
-          {/* Cada palavra em sua linha, mas lida como "Gustavo Marques" */}
-          {perfil.nome.split(' ').map((p, i, todas) => (
-            <span key={p}>
-              {p}
-              {i < todas.length - 1 ? ' ' : null}
-            </span>
-          ))}
-        </h1>
-        <p className="hero-papel">{perfil.titulo}</p>
-        <p className="hero-tec">{perfil.tecnologias.replaceAll(', ', ' · ')}</p>
+    <section className="hero" id="inicio" aria-labelledby="chamada">
+      <h1 id="chamada">{perfil.chamada}</h1>
+      <p>{perfil.apresentacao}</p>
+      <div className="botoes">
+        <a className="botao" href="#projetos">
+          Ver projetos
+        </a>
+        <a className="botao vazado" href="#sobre">
+          Sobre mim
+        </a>
       </div>
-
-      <ul className="leitura" aria-label="Resumo em números">
-        {indicadores.map((ind, i) => (
-          <li key={ind.rotulo} style={{ '--i': i }}>
-            <span className="leitura-rotulo">{ind.rotulo}</span>
-            <strong>{ind.valor}</strong>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }
