@@ -5,16 +5,22 @@ Instruções para o Claude ao trabalhar neste repositório. O dono é **Gustavo 
 
 ## O que é este repositório
 
-O **site de portfólio** (GitHub Pages, https://dev-gustavomarques.github.io/), publicado direto
-da branch `main`. O perfil do GitHub (README com badges) mora em outro repositório,
+O **site de portfólio**, um projeto React + Vite (estilo ficha técnica escura) hospedado na
+**Vercel**. O GitHub Pages não serve este projeto (ele não roda `npm run build`), então deve
+ficar desativado. O perfil do GitHub (README com badges) mora em outro repositório,
 `Dev-GustavoMarques/Dev-GustavoMarques`, e só é alterado quando o Gustavo pedir, dizendo qual
 repositório ("no perfil" ou "no site").
 
 | Arquivo | Papel |
 |---|---|
-| `index.html` | Site, tema escuro fixo (`#121212`, texto branco), cartões e lista em tópicos |
-| `portfolio.pdf` | Currículo para enviar, uma página (o site tem um botão que o baixa) |
+| `src/data/curriculo.js` | **Fonte única** do currículo: perfil, contatos, experiência, formação, certificações, habilidades |
+| `src/data/projetos.js` | Projetos exibidos (só projetos reais dele) |
+| `src/components/` | Componentes que só desenham os dados acima |
+| `src/styles.css` | Todo o visual (tema escuro, âmbar; sem branco) |
+| `index.html` | Ponto de entrada do Vite (não é mais o site; não apagar) |
+| `public/portfolio.pdf` | Currículo para enviar, uma página (o site tem um botão que o baixa) |
 | `curriculo.md` | Currículo em texto Markdown, mesmo conteúdo do site |
+| `LEIAME.md` | Como rodar o projeto e onde editar |
 | `README.md` | Descrição curta do repositório (não é currículo) |
 
 Tudo aqui é público: nunca incluir RA, senhas, tokens, documentos ou arquivos privados.
@@ -27,17 +33,21 @@ Tudo aqui é público: nunca incluir RA, senhas, tokens, documentos ou arquivos 
 - Mensagens de commit no imperativo e em português: `Atualiza a experiência no portfólio`.
 - Um pull request por assunto, com descrição do que mudou.
 
-## Regra principal: uma informação muda, HTML, PDF e Markdown mudam
+## Regra principal: uma informação muda, site, PDF e Markdown mudam
 
 Ao alterar qualquer dado (cargo, datas, certificação, habilidade, contato, objetivo), atualizar
-o `index.html`, o `portfolio.pdf` e o `curriculo.md` com a mesma informação. Nada confere os
-arquivos automaticamente, então reler os três antes de entregar. Se o dado também aparece no README do perfil (contato,
-cargo, links), avisar o Gustavo para pedir a atualização lá.
+`src/data/curriculo.js` (ou `projetos.js`), o `public/portfolio.pdf` e o `curriculo.md` com a
+mesma informação. O PDF e o Markdown não são conferidos por nada automático, então reler os três
+antes de entregar. Não há CI neste repositório: antes de abrir o PR, rodar `npm ci && npm run build`
+e confirmar que compila. Requer Node 20.19+ ou 22.12+. Se o dado também aparece no README do
+perfil (contato, cargo, links), avisar o Gustavo para pedir a atualização lá.
 
 ## Decisões do Gustavo (não desfazer sem pedido)
 
-- **Sem projetos** no portfólio. Ele ainda não os tem e prefere não listá-los.
-- O HTML é simples de propósito por enquanto. Não redesenhar sem pedido.
+- **Projetos**: só entram projetos reais dele (hoje, Sistema de Assistência Técnica e PokéGuia).
+  Nunca criar projeto fictício. O status de cada um (Em andamento/Concluído) é informado por ele.
+- O visual atual (estilo ficha técnica, escuro, âmbar) foi escolhido por ele. Não redesenhar
+  sem pedido e não usar branco.
 - O PDF tem uma página (convenção para leitura rápida de recrutador, não limite técnico).
 - Nome no portfólio e currículo: **Gustavo Marques**.
 - O cargo atual (JR Games e Infor, desde abril de 2025) está em **tempo presente**
