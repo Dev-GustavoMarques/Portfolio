@@ -1,0 +1,701 @@
+/* ==========================================================================
+   Estilos do portfólio — Estilo I: "ficha técnica âmbar".
+   Ideia: fundo preto, fichas com barra de título em âmbar, rótulos em fonte monoespaçada
+   (como a etiqueta de um equipamento) e texto em bege. Nenhuma superfície branca.
+   ========================================================================== */
+
+/* ---------- Tokens: cores, fontes e medidas ---------- */
+:root {
+  color-scheme: dark;
+
+  --fundo: #0a0a0b; /* fundo da página */
+  --painel: #111112; /* fundo das fichas */
+  --linha: #2b2518; /* bordas e divisórias (marrom bem escuro) */
+  --linha-suave: #1d1a12; /* divisórias entre linhas */
+  --texto: #d9d2c0; /* texto principal (bege) */
+  --apagado: #8c8472; /* rótulos e textos secundários */
+  --ambar: #ffb000; /* cor de destaque */
+  --ambar-fundo: rgba(255, 176, 0, 0.1); /* brilho suave do âmbar */
+
+  --corpo: 'Archivo Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--corpo);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* Foco visível para quem navega com o teclado */
+:focus-visible {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Atalho "Pular para o conteúdo": só aparece quando recebe foco */
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--ambar);
+  color: #1a1200;
+  font: 600 0.85rem var(--mono);
+  text-decoration: none;
+}
+.pular:focus {
+  top: 1rem;
+}
+
+/* ---------- Barra do topo ---------- */
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  background: rgba(10, 10, 11, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+}
+.topo-interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100% - 2rem, 72rem);
+  height: 3.25rem;
+  margin-inline: auto;
+}
+.topo-nome,
+.topo-situacao {
+  flex: none;
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apagado);
+  text-decoration: none;
+}
+.topo-nome b {
+  font-weight: 500;
+  color: var(--ambar);
+}
+.topo nav {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topo nav::-webkit-scrollbar {
+  display: none;
+}
+.topo ul {
+  display: flex;
+  gap: 1.5rem;
+}
+.topo nav a {
+  display: block;
+  padding: 0.5rem 0;
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--texto);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.topo nav a:hover {
+  color: var(--ambar);
+  border-color: var(--ambar);
+}
+
+/* Telas menores: some a situação (e depois o nome) para o menu caber */
+@media (max-width: 70rem) {
+  .topo-situacao {
+    display: none;
+  }
+}
+@media (max-width: 52rem) {
+  .topo-nome {
+    display: none;
+  }
+  .topo-interno {
+    justify-content: center;
+  }
+}
+@media (max-width: 30rem) {
+  .topo ul {
+    gap: 0.85rem;
+  }
+  .topo nav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* ---------- Página ---------- */
+.pagina {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding: 5.5rem 0 3rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: 1.5rem 0 2.5rem;
+  scroll-margin-top: 4rem;
+}
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 3rem;
+    align-items: end;
+  }
+}
+
+.hero h1 {
+  font-weight: 800;
+  font-size: clamp(3.2rem, 13vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.hero h1 span {
+  display: block;
+}
+.hero-papel {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.25;
+}
+.hero-tec {
+  margin-top: 0.35rem;
+  color: var(--apagado);
+}
+
+/* Leitor com os 3 números: cada linha "liga" em sequência (--i = 0, 1, 2) */
+.leitura {
+  border: 1px solid var(--linha);
+}
+.leitura li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--linha);
+  animation: ligar 0.7s calc(0.3s + var(--i) * 0.22s) both;
+}
+.leitura li:last-child {
+  border-bottom: 0;
+}
+.leitura-rotulo {
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+.leitura strong {
+  font: 500 clamp(1.8rem, 5vw, 2.2rem) var(--mono);
+  color: var(--ambar);
+}
+
+/* ---------- Grade de fichas ---------- */
+.grade {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Celular: as colunas somem (display: contents) e cada painel entra na ordem abaixo. */
+.coluna {
+  display: contents;
+}
+.a-sobre {
+  order: 1;
+}
+.a-exp {
+  order: 2;
+}
+.a-form {
+  order: 3;
+}
+.a-proj {
+  order: 4;
+}
+.a-hab {
+  order: 5;
+}
+.a-cert {
+  order: 6;
+}
+.a-cont {
+  order: 7;
+}
+
+/* Computador: duas colunas do mesmo tamanho de altura. O último painel de cada coluna
+   estica (flex: 1) para as duas terminarem alinhadas; "Sobre" e "Projetos" ocupam a linha toda. */
+@media (min-width: 56rem) {
+  .grade {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.25rem 2.5rem;
+  }
+  .a-sobre,
+  .a-proj {
+    grid-column: 1 / -1;
+  }
+  .coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .coluna .painel {
+    order: 0;
+  }
+}
+
+/* ---------- Painel (a ficha) ---------- */
+.painel {
+  display: flex;
+  flex-direction: column;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  scroll-margin-top: 4rem;
+}
+.painel-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1.1rem;
+  border-bottom: 1px solid var(--linha);
+}
+.painel-barra h2 {
+  font: 500 0.78rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ambar);
+}
+.painel-extra {
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--apagado);
+}
+.painel-corpo {
+  flex: 1;
+}
+
+/* Linha "RÓTULO  valor" */
+.campo {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.6rem 1.1rem;
+  border-bottom: 1px solid var(--linha-suave);
+}
+.campo-rotulo {
+  font: 500 0.75rem/1.9 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+@media (max-width: 30rem) {
+  .campo {
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+  /* Rótulos longos (ex.: "Desenvolvimento") ficam em cima do valor, em vez de ao lado */
+  .campo.empilhar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+}
+
+.painel-texto,
+.sobre {
+  padding: 0.9rem 1.1rem;
+  color: #bdb6a4;
+}
+.sobre {
+  max-width: 78ch;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--texto);
+}
+
+/* Lista com ">" âmbar no lugar dos marcadores */
+.marcadores {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 1.1rem 1rem;
+  color: #bdb6a4;
+  font-size: 0.95rem;
+}
+.marcadores li {
+  position: relative;
+  padding-left: 1.3rem;
+}
+.marcadores li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  font: 700 1.1rem/1.4 var(--mono);
+  color: var(--ambar);
+}
+
+/* Links de texto */
+.link {
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 176, 0, 0.45);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+}
+.link:hover {
+  color: var(--ambar);
+  text-decoration-color: var(--ambar);
+}
+
+/* Etiquetas (stack, habilidades) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags li {
+  padding: 0.1rem 0.7rem;
+  border: 1px solid #3a321f;
+  font: 500 0.8rem/1.7 var(--mono);
+  color: var(--ambar);
+}
+
+/* Botão principal */
+.acao {
+  padding: 1.1rem;
+}
+.botao {
+  display: block;
+  padding: 0.85rem 1rem;
+  background: var(--ambar);
+  color: #1a1200;
+  text-align: center;
+  font: 600 0.85rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow 0.15s;
+}
+.botao:hover {
+  box-shadow: 0 0 0 3px var(--ambar-fundo), 0 0 0 4px var(--ambar);
+}
+
+/* ---------- Certificações ---------- */
+.certs li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--linha-suave);
+}
+.certs li:last-child {
+  border-bottom: 0;
+}
+.cert-data {
+  font: 500 0.75rem/1.9 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+.certs strong {
+  display: block;
+  font-weight: 600;
+}
+.cert-emissor {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--apagado);
+}
+.cert-descricao {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  color: #bdb6a4;
+}
+.certs .link {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font: 500 0.78rem var(--mono);
+  color: var(--ambar);
+}
+
+/* ---------- Projetos ---------- */
+.aviso {
+  margin: 1rem 1.1rem 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed rgba(255, 176, 0, 0.5);
+  font-size: 0.9rem;
+  color: var(--ambar);
+}
+
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem 0;
+}
+.filtro-botao {
+  padding: 0.25rem 0.85rem;
+  background: transparent;
+  border: 1px solid #3a321f;
+  color: var(--texto);
+  font: 500 0.78rem var(--mono);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.filtro-botao:hover {
+  border-color: var(--ambar);
+}
+.filtro-botao[aria-pressed='true'] {
+  background: var(--ambar);
+  border-color: var(--ambar);
+  color: #1a1200;
+}
+
+.fichas {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+/* Mesmas colunas e mesmo espaço da grade principal: as fichas ficam alinhadas com os painéis de cima */
+@media (min-width: 56rem) {
+  .fichas {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.25rem 2.5rem;
+  }
+}
+
+/* Painel "aberto" (Projetos): sem moldura própria; só a barra de título tem borda */
+.painel.aberto {
+  background: none;
+  border: 0;
+}
+.aberto > .painel-barra {
+  background: var(--painel);
+  border: 1px solid var(--linha);
+}
+.aberto .aviso {
+  margin: 1.25rem 0 0;
+}
+.aberto .filtro {
+  padding: 1.25rem 0 0;
+}
+.aberto .fichas {
+  padding: 1.25rem 0 0;
+}
+
+/* Ficha de um projeto: uma ficha menor dentro do painel de projetos */
+.ficha {
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  transition: border-color 0.15s;
+}
+.ficha:hover {
+  border-color: rgba(255, 176, 0, 0.55);
+}
+.ficha-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--linha);
+}
+.ficha-status {
+  font: 500 0.72rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+/* Símbolo antes do status: quadrado cheio, vazado ou tracejado */
+.ficha-status::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--ambar);
+}
+.ficha-status[data-status='Concluído']::before {
+  background: var(--ambar);
+}
+.ficha-status[data-status='Em andamento']::before {
+  background: linear-gradient(90deg, var(--ambar) 50%, transparent 50%);
+}
+.ficha-status[data-status='Protótipo']::before {
+  border-style: dashed;
+}
+/* Selo "Fictício": inverte as cores para chamar atenção */
+.selo {
+  padding: 0 0.5rem;
+  background: var(--ambar);
+  color: #1a1200;
+  font: 700 0.68rem/1.7 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ficha-nome {
+  padding: 0.9rem 1rem 0;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+.ficha-resumo {
+  padding: 0.4rem 1rem 0;
+  font-size: 0.95rem;
+  color: #bdb6a4;
+}
+.ficha-dados {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+}
+.ficha-dados > div {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: baseline;
+}
+.ficha-dados dt {
+  font: 500 0.72rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+.ficha .marcadores {
+  padding: 0 1rem 1rem;
+  font-size: 0.9rem;
+}
+.ficha-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--linha);
+}
+.ficha-link {
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--ambar);
+  color: var(--ambar);
+  font: 500 0.78rem var(--mono);
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.ficha-link:hover {
+  background: var(--ambar);
+  color: #1a1200;
+}
+/* Sem endereço: botão apagado e tracejado, sem reação ao mouse */
+.ficha-link.desligado {
+  border: 1px dashed #3a321f;
+  color: var(--apagado);
+  cursor: not-allowed;
+}
+.ficha-link.desligado:hover {
+  background: transparent;
+  color: var(--apagado);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: 0 0 3rem;
+  text-align: center;
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apagado);
+}
+
+/* ---------- Animação (keyframes) ----------
+   Parte invisível com um brilho âmbar e termina no estilo normal da linha. */
+@keyframes ligar {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+    background: rgba(255, 176, 0, 0.22);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* ---------- Respeito a quem pediu menos movimento no sistema ----------
+   Sem animações: tudo já aparece no estado final. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

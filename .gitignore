@@ -1,0 +1,17 @@
+# Arquivos que o Git NÃO deve versionar.
+
+# Dependências instaladas pelo npm (ficam enormes e são recriadas com "npm install")
+node_modules
+
+# Pasta gerada pelo "npm run build" (a Vercel gera a dela sozinha)
+dist
+
+# Configurações locais da Vercel (criadas pelo comando "vercel link")
+.vercel
+
+# Variáveis de ambiente locais e logs
+*.local
+*.log
+
+# Arquivos de sistema
+.DS_Store
