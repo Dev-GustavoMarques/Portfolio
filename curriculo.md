@@ -9,7 +9,9 @@ São Luís – MA
 
 ## Objetivo
 
-Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro oportunidades presenciais ou híbridas em São Luís, ou remotas, para aplicar esses conhecimentos em projetos reais.
+**Cargo alvo:** Estágio em desenvolvimento (back-end, front-end ou IA)
+
+Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro estágio presencial ou híbrido em São Luís, ou remoto, para aplicar esses conhecimentos em projetos reais.
 
 ## Formação acadêmica
 

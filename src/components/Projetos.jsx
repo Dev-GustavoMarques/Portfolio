@@ -1,7 +1,6 @@
-// 01 · Trabalhos: um bloco por projeto, com o desenho de um lado e o texto do outro.
+// 01 · Trabalhos: um bloco por projeto, com a captura de tela de um lado e o texto do outro.
 // Lê tudo de src/data/projetos.js.
 import Secao from './Secao.jsx'
-import Ilustracao from './Ilustracao.jsx'
 import { projetos } from '../data/projetos.js'
 
 // Botão que abre um endereço em nova aba. Sem endereço (null), não aparece.
@@ -19,7 +18,10 @@ export default function Projetos() {
     <Secao id="projetos" rotulo="01 · Trabalhos" titulo="Projetos">
       {projetos.map((p) => (
         <article className="projeto" key={p.id}>
-          {p.ilustracao ? <Ilustracao tipo={p.ilustracao} /> : null}
+          {p.imagem ? (
+            // width e height reservam o espaço e evitam que a página "pule" ao carregar
+            <img src={p.imagem.src} alt={p.imagem.alt} width="1280" height="800" loading="lazy" />
+          ) : null}
           <div className="projeto-texto">
             <p className="projeto-status">
               {p.status} · {p.ano}

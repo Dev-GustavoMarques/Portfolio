@@ -15,7 +15,7 @@
 //   tecnologias  lista de tecnologias usadas
 //   destaques    (opcional) lista curta do que foi implementado
 //   nota         (opcional) observação em letra menor, como o contexto do projeto
-//   ilustracao   (opcional) desenho do projeto: 'ordens' ou 'busca' (veja Ilustracao.jsx)
+//   imagem       (opcional) { src, alt }: captura de tela em public/projetos/ e sua descrição
 //   links        { codigo, demo }: endereço completo ou null (null esconde o botão)
 
 // Os únicos status que o layout sabe desenhar (cada um tem um símbolo próprio no CSS).
@@ -26,7 +26,10 @@ export const projetos = [
     id: 'sistema-assistencia-tecnica',
     nome: 'Sistema de Assistência Técnica',
     status: 'Em andamento',
-    ilustracao: 'ordens',
+    imagem: {
+      src: '/projetos/assistencia.jpg',
+      alt: 'Lista de ordens de serviço com status e valores, preenchida com dados de exemplo',
+    },
     ano: '2026',
     resumo:
       'Sistema de ordens de serviço e controle de estoque para uma assistência técnica de videogames. Roda inteiro no navegador, sem servidor, e guarda os dados no próprio computador.',
@@ -46,7 +49,10 @@ export const projetos = [
     id: 'pokeguia',
     nome: 'PokéGuia',
     status: 'Concluído',
-    ilustracao: 'busca',
+    imagem: {
+      src: '/projetos/pokeguia.jpg',
+      alt: 'Lista de Pokémon com campo de busca, no tema escuro',
+    },
     ano: '2026',
     resumo:
       'Aplicação para consultar Pokémon, com busca por nome ou número, página de detalhes de cada um e tema claro ou escuro.',

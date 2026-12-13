@@ -12,7 +12,7 @@ export const perfil = {
   // Frase grande da primeira tela e o parágrafo logo abaixo dela
   chamada: 'Construo aplicações web com React.',
   apresentacao:
-    'Estudante de Engenharia de Software e técnico de hardware. Estudo Python e desenvolvimento web e quero me aprofundar em back-end e IA.',
+    'Estudante de Engenharia de Software e técnico de hardware. Busco estágio em desenvolvimento: back-end, front-end ou IA.',
   subtitulo: 'Estudante de Engenharia de Software em São Luís',
   // Para mostrar uma foto em "Sobre mim": coloque o arquivo em public/ e escreva '/foto.jpg'
   foto: null,
@@ -22,9 +22,12 @@ export const perfil = {
   curriculo: { arquivo: '/portfolio.pdf', nomeDownload: 'Gustavo-Marques-Portfolio.pdf' },
 }
 
+// Aparece no topo do bloco "Objetivo" do currículo
+export const cargoAlvo = 'Estágio em desenvolvimento (back-end, front-end ou IA)'
+
 // Bloco "Objetivo" do PDF e do curriculo.md
 export const objetivo =
-  'Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro oportunidades presenciais ou híbridas em São Luís, ou remotas, para aplicar esses conhecimentos em projetos reais.'
+  'Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro estágio presencial ou híbrido em São Luís, ou remoto, para aplicar esses conhecimentos em projetos reais.'
 
 // Contatos: botões da seção "Contato" e cabeçalho do currículo.
 // "valor" é o que aparece escrito; "href" é para onde o clique leva.
@@ -63,7 +66,7 @@ export const contatos = [
 export const sobre = [
   'Comecei Engenharia de Software na Uniceuma em agosto de 2026. Estudo programação em Python e desenvolvimento web, e quero me aprofundar em back-end e IA.',
   'Desde abril de 2025 trabalho como técnico de hardware na JR Games e Infor: conserto controles de videogame, notebooks e computadores, atendo clientes e acompanho as ordens de serviço até a entrega.',
-  'Busco oportunidades presenciais ou híbridas em São Luís, ou remotas.',
+  'Busco estágio em desenvolvimento, seja back-end, front-end ou IA: presencial ou híbrido em São Luís, ou remoto.',
 ]
 
 export const experiencia = {

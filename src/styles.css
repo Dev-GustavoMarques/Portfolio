@@ -252,56 +252,12 @@ a {
   color: var(--ambar);
 }
 
-/* ---------- Ilustrações dos projetos ---------- */
-.ilustracao {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 15rem;
-  padding: 1.5rem;
-  background: var(--painel);
+/* ---------- Capturas de tela dos projetos ---------- */
+.projeto img {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--linha);
-  font: 500 0.75rem var(--mono);
-}
-.ilustracao small {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.5rem;
-  color: var(--apagado);
-}
-.il-fluxo {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.il-fluxo span {
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--ambar);
-  color: var(--ambar);
-}
-.il-fluxo i {
-  width: 1.2rem;
-  border-top: 1px dashed var(--ambar);
-}
-.il-busca {
-  display: grid;
-  gap: 0.75rem;
-  width: min(100%, 17rem);
-}
-.il-busca span {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--ambar);
-  color: var(--apagado);
-}
-.il-busca div {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-}
-.il-busca i {
-  height: 6rem;
-  border: 1px solid var(--linha);
-  background: var(--ambar-fundo);
 }
 
 /* ---------- Sobre mim ---------- */

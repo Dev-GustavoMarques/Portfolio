@@ -18,6 +18,7 @@ Precisa de Node 20.19+ ou 22.12+. O `curriculo` também precisa de Python 3 e `p
 
 - Textos, datas e links: `src/data/curriculo.js`
 - Projetos: `src/data/projetos.js`
+- Capturas dos projetos: `public/projetos/` (1280 x 800, só com dados de exemplo)
 - Cores: `src/styles.css` (bloco `:root` no topo)
 - Foto: coloque o arquivo em `public/` e preencha `perfil.foto`
 

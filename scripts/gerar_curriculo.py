@@ -102,7 +102,8 @@ def gerar_pdf(d):
         ), contato),
     ]
 
-    pdf += secao("Objetivo") + [Paragraph(e(d["objetivo"]), justificado)]
+    pdf += secao("Objetivo") + [Paragraph(f'<b>Cargo alvo:</b> {e(d["cargoAlvo"])}', texto),
+                                Paragraph(e(d["objetivo"]), justificado)]
 
     pdf += secao("Formação acadêmica")
     pdf.append(linha(f'<b>{e(form["curso"])} – {e(form["instituicao"])}</b>', e(form["situacao"])))
@@ -153,7 +154,7 @@ def gerar_markdown(d):
     md = [f'# {perfil["nome"]}', "", perfil["local"].replace(", ", " – "), ""]
     md += [f'- **{c["rotulo"]}:** {c["valor"] if c["id"] in ("email", "telefone") else c["href"]}'
            for c in d["contatos"]]
-    md += ["", "## Objetivo", "", d["objetivo"], "", "## Formação acadêmica", "",
+    md += ["", "## Objetivo", "", f'**Cargo alvo:** {d["cargoAlvo"]}', "", d["objetivo"], "", "## Formação acadêmica", "",
            f'**{form["curso"]} – {form["instituicao"]}** · {form["situacao"]}', "",
            "## Experiência profissional", "",
            f'**{exp["cargo"]} – {exp["empresa"]}** · {exp["periodo"]}', "",
