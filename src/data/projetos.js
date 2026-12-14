@@ -46,27 +46,22 @@ export const projetos = [
     },
   },
   {
-    id: 'pokeguia',
-    nome: 'PokéGuia',
+    id: 'pokedex',
+    nome: 'Pokédex',
     status: 'Concluído',
-    imagem: {
-      src: '/projetos/pokeguia.jpg',
-      alt: 'Lista de Pokémon com campo de busca, no tema escuro',
-    },
     ano: '2026',
     resumo:
-      'Aplicação para consultar Pokémon, com busca por nome ou número, página de detalhes de cada um e tema claro ou escuro.',
-    nota: 'Projeto final da disciplina de Interfaces Dinâmicas e Reativas.',
-    tecnologias: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'PokéAPI'],
+      'Página para consultar um Pokémon pelo nome ou número e ver seus dados básicos, a imagem normal e a versão shiny. Os dados vêm da PokeAPI.',
+    tecnologias: ['React', 'Vite', 'PokéAPI'],
     destaques: [
-      'Busca por nome ou número',
-      'Página de detalhes para cada Pokémon',
-      'Tema claro e escuro e layout responsivo',
+      'Busca por nome ou número, com sugestões enquanto digita',
+      'Ficha com tipos, altura, peso, habilidades e status base',
+      'Linha evolutiva clicável e navegação para o anterior e o próximo',
+      'Modo escuro que segue o sistema e lembra a escolha',
     ],
     links: {
-      codigo:
-        'https://github.com/Dev-GustavoMarques/1-Semestre-Eng.-Software/tree/main/Desenvolvimento%20de%20Interfaces%20Din%C3%A2micas%20e%20Reativas/entrega8-projeto-final',
-      demo: 'https://pokeguiagustavo.vercel.app',
+      codigo: 'https://github.com/Dev-GustavoMarques/Pokedex',
+      demo: null,
     },
   },
 ]
