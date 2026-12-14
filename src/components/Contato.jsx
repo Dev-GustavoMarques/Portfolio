@@ -5,7 +5,7 @@ import { contatos, perfil } from '../data/curriculo.js'
 export default function Contato() {
   return (
     <Secao id="contato" rotulo="03 · Fale comigo" titulo="Contato">
-      <div className="botoes">
+      <div className="botoes revelar">
         {contatos.map((c) => (
           <a
             key={c.id}

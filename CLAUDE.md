@@ -54,6 +54,7 @@ perfil (contato, cargo, links), avisar o Gustavo para pedir a atualização lá.
   - Site: primeira tela com frase e dois botões, 01 Projetos, 02 Sobre mim, 03 Contato.
   - PDF: Objetivo, Formação, Experiência, Projetos, Habilidades, Certificações e idiomas.
 - Cores escuras com âmbar, escolhidas por ele. Não usar branco no site.
+- Itens surgem ao rolar e imagens têm bordas arredondadas, a pedido dele.
 - O PDF tem uma página (convenção para leitura rápida de recrutador, não limite técnico).
 - Nome no portfólio e currículo: **Gustavo Marques**.
 - O cargo atual (JR Games e Infor, desde abril de 2025) está em **tempo presente**

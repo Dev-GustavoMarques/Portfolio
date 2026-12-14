@@ -14,6 +14,8 @@ export default function Hero() {
           Sobre mim
         </a>
       </div>
+      {/* Seta que sobe e desce, avisando que há mais conteúdo abaixo */}
+      <span className="seta" aria-hidden="true" />
     </section>
   )
 }

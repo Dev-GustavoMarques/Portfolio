@@ -9,7 +9,7 @@ export default function Sobre() {
     <Secao id="sobre" rotulo="02 · Sobre mim" titulo={`Olá, eu sou o ${perfil.primeiroNome}`}>
       <p className="subtitulo">{perfil.subtitulo}</p>
 
-      <div className={perfil.foto ? 'sobre com-foto' : 'sobre'}>
+      <div className={perfil.foto ? 'sobre com-foto revelar' : 'sobre revelar'}>
         <div>
           {sobre.map((paragrafo) => (
             <p key={paragrafo}>{paragrafo}</p>

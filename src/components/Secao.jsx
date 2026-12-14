@@ -2,8 +2,10 @@
 export default function Secao({ id, rotulo, titulo, children }) {
   return (
     <section className="secao" id={id} aria-labelledby={`${id}-titulo`}>
-      <p className="secao-rotulo">{rotulo}</p>
-      <h2 id={`${id}-titulo`}>{titulo}</h2>
+      <div className="revelar">
+        <p className="secao-rotulo">{rotulo}</p>
+        <h2 id={`${id}-titulo`}>{titulo}</h2>
+      </div>
       {children}
     </section>
   )

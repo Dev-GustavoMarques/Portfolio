@@ -19,10 +19,23 @@ export default function Projetos() {
       {projetos.map((p) => (
         <article className="projeto" key={p.id}>
           {p.imagem ? (
-            // width e height reservam o espaço e evitam que a página "pule" ao carregar
-            <img src={p.imagem.src} alt={p.imagem.alt} width="1280" height="800" loading="lazy" />
+            <div className="revelar">
+              {/* A captura também leva ao site no ar. tabIndex -1 porque o botão abaixo
+                  já faz isso para quem usa o teclado */}
+              <a
+                className="captura"
+                href={p.links.demo ?? p.links.codigo}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+              >
+                {/* width e height reservam o espaço e evitam que a página "pule" ao carregar */}
+                <img src={p.imagem.src} alt={p.imagem.alt} width="1280" height="800" loading="lazy" />
+                <span aria-hidden="true">{p.links.demo ? 'Ver no ar' : 'Ver código'} ↗</span>
+              </a>
+            </div>
           ) : null}
-          <div className="projeto-texto">
+          <div className="projeto-texto revelar atraso">
             <p className="projeto-status">
               {p.status} · {p.ano}
             </p>

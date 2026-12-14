@@ -23,7 +23,8 @@ npm run curriculo  # refaz o PDF (precisa de Python e reportlab)
 | `src/data/projetos.js` | Meus projetos |
 | `scripts/gerar_curriculo.py` | Gera o PDF a partir dos meus dados |
 | `src/components/` | Componentes que desenham a página |
-| `src/styles.css` | Visual do site |
+| `src/useRevelar.js` | Animação dos itens ao rolar a página |
+| `src/styles.css` | Visual do site e animações |
 | `index.html` | Ponto de entrada do Vite |
 | `public/portfolio.pdf` | Meu currículo em PDF (botão de download no site) |
 | `public/projetos/` | Capturas de tela dos projetos |

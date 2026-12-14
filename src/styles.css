@@ -150,7 +150,13 @@ h3 {
 
 /* ---------- Primeira tela ---------- */
 .hero {
-  padding: 8rem 0 4rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh; /* desconta as barras do navegador no celular */
+  padding: 6rem 0 5rem;
   text-align: center;
 }
 .hero .botoes {
@@ -271,11 +277,39 @@ h3 {
 }
 
 /* ---------- Capturas de tela dos projetos ---------- */
-.projeto img {
+.captura {
+  position: relative;
+  display: block;
+  overflow: hidden; /* corta a imagem nos cantos arredondados */
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  transition: transform 0.35s, border-color 0.35s;
+}
+.captura img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--linha);
+}
+/* Ao passar o mouse, a captura levanta e mostra uma etiqueta */
+.captura:hover {
+  transform: translateY(-6px);
+  border-color: var(--ambar);
+}
+.captura span {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  background: rgba(10, 10, 11, 0.9);
+  border: 1px solid var(--ambar);
+  border-radius: 999px;
+  color: var(--ambar);
+  font: 500 0.75rem var(--mono);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.captura:hover span {
+  opacity: 1;
 }
 
 /* ---------- Sobre mim ---------- */
@@ -289,6 +323,7 @@ h3 {
 }
 .sobre img {
   width: 100%;
+  border-radius: 16px;
   max-width: 16rem;
   border: 1px solid var(--linha);
 }
@@ -355,6 +390,55 @@ h3 {
   color: var(--apagado);
 }
 
+/* ---------- Animações ---------- */
+/* Entrada da primeira tela: título, texto e botões sobem um depois do outro */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.hero > :not(.seta) {
+  animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.hero > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.seta {
+  position: absolute;
+  bottom: 2rem;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--apagado);
+  border-bottom: 2px solid var(--apagado);
+  transform: rotate(45deg);
+  animation: descer 2.4s ease-in-out infinite;
+}
+@keyframes descer {
+  50% {
+    transform: translateY(8px) rotate(45deg);
+  }
+}
+
+/* Surgir ao rolar a página (quem liga a classe "visivel" é o useRevelar.js) */
+.animar .revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.animar .revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+.animar .revelar.atraso.visivel {
+  transition-delay: 0.12s;
+}
+
 /* ---------- Respeito a quem pediu menos movimento no sistema ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -364,5 +448,13 @@ h3 {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
+  }
+  .animar .revelar {
+    opacity: 1;
+    transform: none;
+  }
+  .captura:hover {
+    transform: none;
   }
 }
