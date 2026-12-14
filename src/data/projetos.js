@@ -49,6 +49,10 @@ export const projetos = [
     id: 'pokedex',
     nome: 'Pokédex',
     status: 'Concluído',
+    imagem: {
+      src: '/projetos/pokedex.jpg',
+      alt: 'Ficha do Rayquaza na Pokédex, com arte oficial, tipos, altura, peso e status base, no tema escuro',
+    },
     ano: '2026',
     resumo:
       'Página para consultar um Pokémon pelo nome ou número e ver seus dados básicos, a imagem normal e a versão shiny. Os dados vêm da PokeAPI.',
