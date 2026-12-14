@@ -61,7 +61,7 @@ export const projetos = [
     ],
     links: {
       codigo: 'https://github.com/Dev-GustavoMarques/Pokedex',
-      demo: null,
+      demo: 'https://pokedex-devgustavo.vercel.app',
     },
   },
 ]
