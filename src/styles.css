@@ -35,7 +35,13 @@ html {
 
 body {
   margin: 0;
-  background: var(--fundo);
+  /* Degradê: um brilho âmbar no alto, outro fraco no rodapé e o fundo clareando
+     de leve no meio. Tudo escuro, sem branco. */
+  background:
+    radial-gradient(70rem 40rem at 50% 0, rgba(255, 176, 0, 0.13), transparent 70%),
+    radial-gradient(60rem 40rem at 100% 100%, rgba(255, 176, 0, 0.07), transparent 70%),
+    linear-gradient(180deg, var(--fundo), #17130d 45%, var(--fundo));
+  min-height: 100vh;
   color: var(--texto);
   font-family: var(--corpo);
   font-size: 1rem;
@@ -145,9 +151,14 @@ h3 {
 /* ---------- Primeira tela ---------- */
 .hero {
   padding: 8rem 0 4rem;
+  text-align: center;
+}
+.hero .botoes {
+  justify-content: center;
 }
 .hero h1 {
   max-width: 14ch;
+  margin-inline: auto;
   font-weight: 800;
   font-size: clamp(2.6rem, 8vw, 5rem);
   line-height: 1;
@@ -155,7 +166,7 @@ h3 {
 }
 .hero p {
   max-width: 56ch;
-  margin: 1.5rem 0 2rem;
+  margin: 1.5rem auto 2rem;
   font-size: 1.15rem;
   color: #bdb6a4;
 }

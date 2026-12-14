@@ -13,8 +13,8 @@ export default function Contato() {
             href={c.href}
             {...(c.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
-            {/* No telefone, mostra o número; nos outros, o nome do canal */}
-            {c.id === 'telefone' ? c.valor : c.rotulo}
+            {/* No e-mail e no telefone, mostra o endereço ou número; nos outros, o nome */}
+            {c.id === 'email' || c.id === 'telefone' ? c.valor : c.rotulo}
             {c.externo ? <span className="so-leitor"> (abre em nova aba)</span> : null}
           </a>
         ))}
