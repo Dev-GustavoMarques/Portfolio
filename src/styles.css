@@ -187,17 +187,15 @@ h3 {
   padding: 0.65rem 1.2rem;
   background: var(--ambar);
   border: 1px solid var(--ambar);
+  border-radius: 999px;
   color: #1a1200;
   font: 600 0.82rem var(--mono);
   text-decoration: none;
-  transition: box-shadow 0.15s;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 .botao.vazado {
   background: transparent;
   color: var(--ambar);
-}
-.botao:hover {
-  box-shadow: 0 0 0 3px var(--ambar-fundo);
 }
 
 /* ---------- Seções numeradas ---------- */
@@ -439,6 +437,46 @@ h3 {
   transition-delay: 0.12s;
 }
 
+/* ---------- Passar o mouse nos itens clicáveis ---------- */
+.topo nav a,
+.topo-nome,
+.certificacoes summary,
+.certificacoes a {
+  transition: color 0.2s, opacity 0.2s, background-size 0.25s;
+}
+/* Linha âmbar que cresce da esquerda, desenhada como fundo do próprio link */
+.topo nav a,
+.certificacoes a {
+  background: linear-gradient(var(--ambar), var(--ambar)) left bottom / 0 2px no-repeat;
+}
+
+/* Só em aparelhos com mouse: no toque, o efeito ficaria "preso" depois do clique */
+@media (hover: hover) {
+  .botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 176, 0, 0.25);
+  }
+  .botao.vazado:hover {
+    background: var(--ambar-fundo);
+  }
+  .topo nav a:hover,
+  .certificacoes a:hover {
+    background-size: 100% 2px;
+  }
+  .topo-nome:hover {
+    opacity: 0.75;
+  }
+  .certificacoes summary:hover {
+    color: var(--texto);
+  }
+}
+
+/* Quem navega pelo teclado vê o mesmo destaque */
+.topo nav a:focus-visible,
+.certificacoes a:focus-visible {
+  background-size: 100% 2px;
+}
+
 /* ---------- Respeito a quem pediu menos movimento no sistema ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -454,7 +492,8 @@ h3 {
     opacity: 1;
     transform: none;
   }
-  .captura:hover {
+  .captura:hover,
+  .botao:hover {
     transform: none;
   }
 }
