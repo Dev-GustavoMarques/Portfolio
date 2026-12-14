@@ -97,6 +97,13 @@ export const formacao = {
 export const certificacoes = [
   {
     area: 'Programação e web',
+    titulo: 'Python Basics',
+    emissor: 'University of Michigan (Coursera)',
+    data: 'Dez/2026',
+    link: 'https://coursera.org/verify/LEOO5H4UEEYE',
+  },
+  {
+    area: 'Programação e web',
     titulo: 'Maratona de Programação',
     emissor: 'Uniceuma, Oxygeni Hub e TechX',
     data: 'Out/2026',
