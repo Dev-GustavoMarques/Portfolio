@@ -1,10 +1,8 @@
 // FONTE ÚNICA DE CONTEÚDO DO PORTFÓLIO.
 // Todo texto que aparece na tela vem deste arquivo. Para mudar um dado, mude aqui.
-// Regra do CLAUDE.md: ao alterar um dado, atualize também public/portfolio.pdf e curriculo.md.
 // Não inventar habilidade, certificação, cargo, data ou número. Os projetos ficam em projetos.js.
-// Depois de mudar aqui, rode "npm run curriculo" para refazer o PDF e o curriculo.md.
 
-// Dados gerais, usados na primeira tela, no contato, no rodapé e no currículo.
+// Dados gerais, usados na primeira tela, no contato, e no rodapé.
 export const perfil = {
   nome: 'Gustavo Marques',
   primeiroNome: 'Gustavo',
@@ -18,18 +16,9 @@ export const perfil = {
   foto: null,
   atualizadoEm: '13 de dezembro de 2026',
   ano: '2026',
-  // O PDF fica em public/, então o endereço dele no site é /portfolio.pdf
-  curriculo: { arquivo: '/portfolio.pdf', nomeDownload: 'Gustavo-Marques-Portfolio.pdf' },
 }
 
-// Aparece no topo do bloco "Objetivo" do currículo
-export const cargoAlvo = 'Desenvolvimento de Software'
-
-// Bloco "Objetivo" do PDF e do curriculo.md
-export const objetivo =
-  'Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro estágio presencial ou híbrido em São Luís, ou remoto, para aplicar esses conhecimentos em projetos reais.'
-
-// Contatos: botões da seção "Contato" e cabeçalho do currículo.
+// Contatos: botões da seção "Contato" e 
 // "valor" é o que aparece escrito; "href" é para onde o clique leva.
 export const contatos = [
   {
@@ -93,10 +82,9 @@ export const formacao = {
 }
 
 // Ordem: da mais recente para a mais antiga (mesma ordem do currículo).
-// "descricao" e "link" são opcionais. "area" agrupa as certificações no PDF e no curriculo.md.
+// "descricao" e "link" são opcionais.
 export const certificacoes = [
   {
-    area: 'Programação e web',
     titulo: 'Maratona de Programação',
     emissor: 'Uniceuma, Oxygeni Hub e TechX',
     data: 'Out/2026',
@@ -104,21 +92,18 @@ export const certificacoes = [
       'Participação em 4 horas de prática, em que foram testados conhecimentos de lógica de programação com Python.',
   },
   {
-    area: 'Programação e web',
     titulo: 'Introduction to HTML, CSS, & JavaScript',
     emissor: 'IBM (Coursera)',
     data: 'Out/2026',
     link: 'https://www.coursera.org/account/accomplishments/records/RJ576O3U0Z1F',
   },
   {
-    area: 'Programação e web',
     titulo: 'JavaScript Basics',
     emissor: 'University of California, Davis (Coursera)',
     data: 'Out/2026',
     link: 'https://www.coursera.org/account/accomplishments/records/9TPP955F2AJR',
   },
   {
-    area: 'Design',
     titulo: 'Design de Experiência e Prototipação',
     emissor: 'Coursera',
     data: 'Set/2026',
@@ -128,7 +113,7 @@ export const certificacoes = [
   },
 ]
 
-// Grupos de habilidades: aparecem em "Sobre mim" e no currículo.
+// Grupos de habilidades: aparecem em "Sobre mim".
 export const habilidades = [
   { grupo: 'Desenvolvimento', itens: ['Python', 'JavaScript', 'React', 'HTML e CSS'] },
   { grupo: 'Ferramentas', itens: ['Git e GitHub'] },

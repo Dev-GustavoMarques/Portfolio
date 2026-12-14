@@ -1,10 +1,9 @@
 // DADOS DOS PROJETOS.
-// Cada item da lista "projetos" vira um bloco na seção "Projetos" do site e no currículo.
+// Cada item da lista "projetos" vira um bloco na seção "Projetos" do site.
 // Os textos abaixo foram escritos a partir dos README dos repositórios no GitHub.
 //
 // Para adicionar um projeto: copie um item, cole no fim da lista e troque os dados.
 // Se a lista ficar vazia ([]), a seção "Projetos" e o link do menu somem sozinhos.
-// Depois de mudar aqui, rode "npm run curriculo" para refazer o PDF e o curriculo.md.
 //
 // Campos de cada projeto:
 //   id           identificador único, sem espaços nem acentos (usado como "key" do React)

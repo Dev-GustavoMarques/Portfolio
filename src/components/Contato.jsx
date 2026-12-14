@@ -1,4 +1,4 @@
-// 03 · Fale comigo: um botão por contato e o download do currículo.
+// 03 · Fale comigo: um botão por contato.
 import Secao from './Secao.jsx'
 import { contatos, perfil } from '../data/curriculo.js'
 
@@ -18,9 +18,6 @@ export default function Contato() {
             {c.externo ? <span className="so-leitor"> (abre em nova aba)</span> : null}
           </a>
         ))}
-        <a className="botao" href={perfil.curriculo.arquivo} download={perfil.curriculo.nomeDownload}>
-          Baixar currículo
-        </a>
       </div>
       <p className="atualizado">Atualizado em {perfil.atualizadoEm}</p>
     </Secao>

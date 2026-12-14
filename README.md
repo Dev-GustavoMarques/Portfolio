@@ -12,7 +12,6 @@ Precisa de Node 20.19+ ou 22.12+.
 npm install     # instala as dependências
 npm run dev     # abre o site em modo de desenvolvimento
 npm run build   # gera a versão final na pasta dist
-npm run curriculo  # refaz o PDF e o curriculo.md (precisa de Python e reportlab)
 ```
 
 ## Arquivos
@@ -21,11 +20,8 @@ npm run curriculo  # refaz o PDF e o curriculo.md (precisa de Python e reportlab
 |---|---|
 | `src/data/curriculo.js` | Meus dados: contatos, apresentação, experiência, formação, certificações e habilidades |
 | `src/data/projetos.js` | Meus projetos |
-| `scripts/gerar_curriculo.py` | Gera o PDF e o Markdown a partir dos meus dados |
 | `src/components/` | Componentes que desenham a página |
 | `src/styles.css` | Visual do site |
 | `index.html` | Ponto de entrada do Vite |
-| `public/portfolio.pdf` | Meu currículo em PDF (botão de download no site) |
 | `public/projetos/` | Capturas de tela dos projetos |
-| `curriculo.md` | Meu currículo em texto Markdown |
 | `LEIAME.md` | Explicação de como o projeto funciona e onde editar |
