@@ -48,7 +48,7 @@ perfil (contato, cargo, links), avisar o Gustavo para pedir a atualização lá.
 
 ## Decisões do Gustavo (não desfazer sem pedido)
 
-- **Projetos**: só entram projetos reais dele (hoje, Sistema de Assistência Técnica e PokéGuia).
+- **Projetos**: só entram projetos reais dele (hoje, Sistema de Assistência Técnica e Pokédex).
   Nunca criar projeto fictício. O status de cada um (Em andamento/Concluído) é informado por ele.
 - Organização escolhida por ele, manter:
   - Site: primeira tela com frase e dois botões, 01 Projetos, 02 Sobre mim, 03 Contato.
