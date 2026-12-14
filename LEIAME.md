@@ -9,9 +9,10 @@ npm install        # baixa as dependências (só na primeira vez)
 npm run dev        # abre em http://localhost:5173 com recarga automática
 npm run build      # gera a versão final na pasta dist/
 npm run preview    # confere o resultado do build
+npm run curriculo  # refaz public/portfolio.pdf
 ```
 
-Precisa de Node 20.19+ ou 22.12+.
+Precisa de Node 20.19+ ou 22.12+. O `curriculo` também precisa de Python 3 e `pip install reportlab`.
 
 ## Onde mudar as coisas
 
@@ -21,6 +22,10 @@ Precisa de Node 20.19+ ou 22.12+.
 - Cores: `src/styles.css` (bloco `:root` no topo)
 - Foto: coloque o arquivo em `public/` e preencha `perfil.foto`
 
+Depois de mudar dados, rode `npm run curriculo`. O PDF é gerado: não edite
+à mão.
+
 ## Adicionar um projeto
 
 Em `src/data/projetos.js`, copie um item da lista e troque os dados. Só entram projetos reais.
+O PDF precisa continuar com uma página; o script avisa se passar.
