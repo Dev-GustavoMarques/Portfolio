@@ -1,10 +1,10 @@
 // DADOS DOS PROJETOS.
-// Cada item da lista "projetos" vira uma ficha na seção "Projetos" do site.
+// Cada item da lista "projetos" vira um bloco na seção "Projetos" do site e no currículo.
 // Os textos abaixo foram escritos a partir dos README dos repositórios no GitHub.
 //
 // Para adicionar um projeto: copie um item, cole no fim da lista e troque os dados.
 // Se a lista ficar vazia ([]), a seção "Projetos" e o link do menu somem sozinhos.
-// Com 3 ou mais projetos, aparece também o filtro por tecnologia.
+// Depois de mudar aqui, rode "npm run curriculo" para refazer o PDF.
 //
 // Campos de cada projeto:
 //   id           identificador único, sem espaços nem acentos (usado como "key" do React)
@@ -12,11 +12,11 @@
 //   status       "Concluído", "Em andamento" ou "Protótipo" (veja STATUS_VALIDOS)
 //   ano          ano em que foi feito
 //   resumo       1 ou 2 frases dizendo o que o projeto faz
-//   tecnologias  lista de tecnologias usadas (também alimenta o filtro da seção)
+//   tecnologias  lista de tecnologias usadas
 //   destaques    (opcional) lista curta do que foi implementado
-//   links        { codigo, demo }: endereço completo ou null (null mostra "indisponível")
-//   ficticio     (opcional) true = mostra o selo "Fictício" e um aviso na seção.
-//                Use só em exemplos de teste; projetos reais ficam sem esta linha.
+//   nota         (opcional) observação em letra menor, como o contexto do projeto
+//   imagem       (opcional) { src, alt }: captura de tela em public/projetos/ e sua descrição
+//   links        { codigo, demo }: endereço completo ou null (null esconde o botão)
 
 // Os únicos status que o layout sabe desenhar (cada um tem um símbolo próprio no CSS).
 export const STATUS_VALIDOS = ['Concluído', 'Em andamento', 'Protótipo']
@@ -26,6 +26,10 @@ export const projetos = [
     id: 'sistema-assistencia-tecnica',
     nome: 'Sistema de Assistência Técnica',
     status: 'Em andamento',
+    imagem: {
+      src: '/projetos/assistencia.jpg',
+      alt: 'Lista de ordens de serviço com status e valores, preenchida com dados de exemplo',
+    },
     ano: '2026',
     resumo:
       'Sistema de ordens de serviço e controle de estoque para uma assistência técnica de videogames. Roda inteiro no navegador, sem servidor, e guarda os dados no próprio computador.',
@@ -45,9 +49,14 @@ export const projetos = [
     id: 'pokeguia',
     nome: 'PokéGuia',
     status: 'Concluído',
+    imagem: {
+      src: '/projetos/pokeguia.jpg',
+      alt: 'Lista de Pokémon com campo de busca, no tema escuro',
+    },
     ano: '2026',
     resumo:
-      'Aplicação para consultar Pokémon, com busca por nome ou número, página de detalhes de cada um e tema claro ou escuro. Projeto final da disciplina de Interfaces Dinâmicas e Reativas.',
+      'Aplicação para consultar Pokémon, com busca por nome ou número, página de detalhes de cada um e tema claro ou escuro.',
+    nota: 'Projeto final da disciplina de Interfaces Dinâmicas e Reativas.',
     tecnologias: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'PokéAPI'],
     destaques: [
       'Busca por nome ou número',

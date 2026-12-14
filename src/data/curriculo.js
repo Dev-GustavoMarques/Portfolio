@@ -1,22 +1,35 @@
 // FONTE ÚNICA DE CONTEÚDO DO PORTFÓLIO.
 // Todo texto que aparece na tela vem deste arquivo. Para mudar um dado, mude aqui.
-// Regra do CLAUDE.md: ao alterar um dado, atualize também public/portfolio.pdf e curriculo.md.
-// Não inventar habilidade, certificação, cargo, data ou número. Sem projetos (decisão do Gustavo).
+// Regra do CLAUDE.md: ao alterar um dado, atualize também public/portfolio.pdf.
+// Não inventar habilidade, certificação, cargo, data ou número. Os projetos ficam em projetos.js.
+// Depois de mudar aqui, rode "npm run curriculo" para refazer o PDF.
 
-// Dados gerais, usados no topo da página e no rodapé.
+// Dados gerais, usados na primeira tela, no contato, no rodapé e no currículo.
 export const perfil = {
   nome: 'Gustavo Marques',
-  titulo: 'Estudante de Engenharia de Software',
+  primeiroNome: 'Gustavo',
   local: 'São Luís, MA',
-  tecnologias: 'Python, JavaScript, React, HTML e CSS',
-  atualizadoEm: 'dezembro de 2026',
-  // Usado no indicador "Experiência desde" da primeira tela (início no currículo: Abr/2025)
-  experienciaDesde: '2025',
+  // Frase grande da primeira tela e o parágrafo logo abaixo dela
+  chamada: 'Construo aplicações web com React.',
+  apresentacao:
+    'Estudante de Engenharia de Software e técnico de hardware. Busco estágio em desenvolvimento de software.',
+  subtitulo: 'Estudante de Engenharia de Software em São Luís',
+  // Para mostrar uma foto em "Sobre mim": coloque o arquivo em public/ e escreva '/foto.jpg'
+  foto: null,
+  atualizadoEm: '13 de dezembro de 2026',
+  ano: '2026',
   // O PDF fica em public/, então o endereço dele no site é /portfolio.pdf
   curriculo: { arquivo: '/portfolio.pdf', nomeDownload: 'Gustavo-Marques-Portfolio.pdf' },
 }
 
-// Contatos: cada um vira um "pad" (ponto dourado) ligado à trilha do topo.
+// Aparece no topo do bloco "Objetivo" do currículo
+export const cargoAlvo = 'Desenvolvimento de Software'
+
+// Bloco "Objetivo" do PDF
+export const objetivo =
+  'Estudante de Engenharia de Software com experiência prática em manutenção de computadores e hardware. Estudo programação em Python e desenvolvimento web e busco me aprofundar em back-end e IA. Procuro estágio presencial ou híbrido em São Luís, ou remoto, para aplicar esses conhecimentos em projetos reais.'
+
+// Contatos: botões da seção "Contato" e cabeçalho do currículo.
 // "valor" é o que aparece escrito; "href" é para onde o clique leva.
 export const contatos = [
   {
@@ -49,13 +62,17 @@ export const contatos = [
   },
 ]
 
-export const sobre =
-  'Estudante de Engenharia de Software na Uniceuma, com início em agosto de 2026. Tenho experiência prática com manutenção de computadores e hardware desde 2025 e atualmente estudo programação em Python e desenvolvimento web, mas busco me aprofundar em back end e IA. Busco oportunidades em São Luís, presenciais, híbridas ou remotas, para aplicar meus conhecimentos em projetos reais.'
+// Parágrafos de "Sobre mim" no site.
+export const sobre = [
+  'Comecei Engenharia de Software na Uniceuma em agosto de 2026. Estudo programação em Python e desenvolvimento web, e quero me aprofundar em back-end e IA.',
+  'Desde abril de 2025 trabalho como técnico de hardware na JR Games e Infor: conserto controles de videogame, notebooks e computadores, atendo clientes e acompanho as ordens de serviço até a entrega.',
+  'Busco estágio em desenvolvimento de software: presencial ou híbrido em São Luís, ou remoto.',
+]
 
 export const experiencia = {
   cargo: 'Técnico de hardware de informática',
   empresa: 'JR Games e Infor',
-  periodo: 'Abr/2025 – atual',
+  periodo: 'abr. 2025 – presente',
   regime: 'Tempo parcial, presencial',
   local: 'São Luís, MA',
   // O cargo atual fica no tempo presente ("atendo", "faço"), conforme o CLAUDE.md.
@@ -71,13 +88,22 @@ export const experiencia = {
 export const formacao = {
   curso: 'Engenharia de Software',
   instituicao: 'Uniceuma',
-  periodo: 'Ago/2026 – Jun/2030 (previsto)',
+  // Atualizar o período a cada semestre
+  situacao: 'cursando · 1º período · previsão jun. 2030',
 }
 
 // Ordem: da mais recente para a mais antiga (mesma ordem do currículo).
-// "descricao" e "link" são opcionais.
+// "descricao" e "link" são opcionais. "area" agrupa as certificações no PDF.
 export const certificacoes = [
   {
+    area: 'Programação e web',
+    titulo: 'Python Basics',
+    emissor: 'University of Michigan (Coursera)',
+    data: 'Dez/2026',
+    link: 'https://coursera.org/verify/LEOO5H4UEEYE',
+  },
+  {
+    area: 'Programação e web',
     titulo: 'Maratona de Programação',
     emissor: 'Uniceuma, Oxygeni Hub e TechX',
     data: 'Out/2026',
@@ -85,18 +111,21 @@ export const certificacoes = [
       'Participação em 4 horas de prática, em que foram testados conhecimentos de lógica de programação com Python.',
   },
   {
+    area: 'Programação e web',
     titulo: 'Introduction to HTML, CSS, & JavaScript',
     emissor: 'IBM (Coursera)',
     data: 'Out/2026',
     link: 'https://www.coursera.org/account/accomplishments/records/RJ576O3U0Z1F',
   },
   {
+    area: 'Programação e web',
     titulo: 'JavaScript Basics',
     emissor: 'University of California, Davis (Coursera)',
     data: 'Out/2026',
     link: 'https://www.coursera.org/account/accomplishments/records/9TPP955F2AJR',
   },
   {
+    area: 'Design',
     titulo: 'Design de Experiência e Prototipação',
     emissor: 'Coursera',
     data: 'Set/2026',
@@ -106,26 +135,22 @@ export const certificacoes = [
   },
 ]
 
-// As habilidades são exatamente as do currículo; só foram agrupadas para leitura.
+// Grupos de habilidades: aparecem em "Sobre mim" e no currículo.
 export const habilidades = [
-  {
-    grupo: 'Desenvolvimento',
-    itens: ['Python', 'JavaScript', 'React', 'HTML e CSS', 'Git e GitHub'],
-  },
+  { grupo: 'Desenvolvimento', itens: ['Python', 'JavaScript', 'React', 'HTML e CSS'] },
+  { grupo: 'Ferramentas', itens: ['Git e GitHub'] },
   {
     grupo: 'Hardware',
     itens: ['Conserto de computadores e controles de videogame', 'Assistência técnica'],
   },
-  {
-    grupo: 'Geral',
-    itens: ['Resolução de problemas', 'Trabalho em equipe', 'Inglês intermediário'],
-  },
+  { grupo: 'Geral', itens: ['Resolução de problemas', 'Trabalho em equipe'] },
 ]
+
+export const idiomas = ['Português: nativo', 'Inglês: intermediário']
 
 // Links da navegação do topo. "id" tem que bater com o id da seção correspondente.
 export const navegacao = [
+  { id: 'projetos', rotulo: 'Projetos' },
   { id: 'sobre', rotulo: 'Sobre' },
-  { id: 'experiencia', rotulo: 'Experiência' },
-  { id: 'formacao', rotulo: 'Formação' },
-  { id: 'habilidades', rotulo: 'Habilidades' },
+  { id: 'contato', rotulo: 'Contato' },
 ]

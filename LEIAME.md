@@ -1,39 +1,31 @@
-# Portfólio de Gustavo Marques — Estilo I (ficha técnica âmbar)
+# Portfólio de Gustavo Marques
 
-Projeto React + Vite para testar o visual. Ainda não está ligado ao repositório.
+Site em React + Vite. A página tem a primeira tela e três seções: Projetos, Sobre mim e Contato.
 
 ## Como rodar
 
 ```bash
-npm install     # baixa as dependências (só na primeira vez)
-npm run dev     # abre em http://localhost:5173 com recarga automática
-npm run build   # gera a versão final na pasta dist/
-npm run preview # confere o resultado do build
+npm install        # baixa as dependências (só na primeira vez)
+npm run dev        # abre em http://localhost:5173 com recarga automática
+npm run build      # gera a versão final na pasta dist/
+npm run preview    # confere o resultado do build
+npm run curriculo  # refaz public/portfolio.pdf
 ```
 
-Precisa de Node 20.19+ ou 22.12+.
+Precisa de Node 20.19+ ou 22.12+. O `curriculo` também precisa de Python 3 e `pip install reportlab`.
 
 ## Onde mudar as coisas
 
-- Textos, datas e links do currículo: `src/data/curriculo.js`
+- Textos, datas e links: `src/data/curriculo.js`
 - Projetos: `src/data/projetos.js`
-- Cores e animações: `src/styles.css` (as cores ficam no bloco `:root` do topo)
-- Currículo em PDF: `public/portfolio.pdf`
+- Capturas dos projetos: `public/projetos/` (1280 x 800, só com dados de exemplo)
+- Cores: `src/styles.css` (bloco `:root` no topo)
+- Foto: coloque o arquivo em `public/` e preencha `perfil.foto`
 
-## Projetos (componentes prontos)
+Depois de mudar dados, rode `npm run curriculo`. O PDF é gerado: não edite
+à mão.
 
-Hoje a seção mostra dois projetos reais: Sistema de Assistência Técnica e PokéGuia. Os textos
-saíram dos README dos repositórios, e os links de código e demo são os reais.
+## Adicionar um projeto
 
-Para adicionar outro projeto:
-
-1. Em `src/data/projetos.js`, copie um item da lista e troque os dados.
-2. Preencha `links.codigo` e `links.demo` com os endereços completos. Com `null`, o botão
-   aparece apagado como "indisponível".
-3. Com 3 ou mais projetos, o filtro por tecnologia aparece sozinho.
-
-Se a lista `projetos` ficar vazia (`[]`), a seção e o link "Projetos" do menu desaparecem.
-Para testar o layout com exemplos, use `ficticio: true` no item: aparece o selo "Fictício"
-e um aviso na seção.
-
-Peças envolvidas: `Projetos.jsx` (filtro + grade), `FichaProjeto.jsx` (uma ficha).
+Em `src/data/projetos.js`, copie um item da lista e troque os dados. Só entram projetos reais.
+O PDF precisa continuar com uma página; o script avisa se passar.

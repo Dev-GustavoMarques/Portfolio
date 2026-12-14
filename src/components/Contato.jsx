@@ -1,28 +1,28 @@
-// Contatos e botão de baixar o currículo. Cada contato é um link de verdade.
-import Painel, { Campo } from './Painel.jsx'
+// 03 · Fale comigo: um botão por contato e o download do currículo.
+import Secao from './Secao.jsx'
 import { contatos, perfil } from '../data/curriculo.js'
 
 export default function Contato() {
   return (
-    <Painel id="contato" titulo="Contato" area="cont">
-      {contatos.map((c) => (
-        <Campo key={c.id} rotulo={c.rotulo}>
+    <Secao id="contato" rotulo="03 · Fale comigo" titulo="Contato">
+      <div className="botoes revelar">
+        {contatos.map((c) => (
           <a
-            className="link"
+            key={c.id}
+            className="botao vazado"
             href={c.href}
             {...(c.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
-            {c.valor}
+            {/* No e-mail e no telefone, mostra o endereço ou número; nos outros, o nome */}
+            {c.id === 'email' || c.id === 'telefone' ? c.valor : c.rotulo}
             {c.externo ? <span className="so-leitor"> (abre em nova aba)</span> : null}
           </a>
-        </Campo>
-      ))}
-      {/* .acao empurra o botão para o fim do painel, alinhando-o com o fim da coluna ao lado */}
-      <div className="acao">
+        ))}
         <a className="botao" href={perfil.curriculo.arquivo} download={perfil.curriculo.nomeDownload}>
-          Baixar currículo (PDF)
+          Baixar currículo
         </a>
       </div>
-    </Painel>
+      <p className="atualizado">Atualizado em {perfil.atualizadoEm}</p>
+    </Secao>
   )
 }
