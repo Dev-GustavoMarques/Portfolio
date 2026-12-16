@@ -20,7 +20,7 @@ Precisa de Node 20.19+ ou 22.12+. O `curriculo` também precisa de Python 3 e `p
 - Projetos: `src/data/projetos.js`
 - Capturas dos projetos: `public/projetos/` (1280 x 800, só com dados de exemplo)
 - Cores: `src/styles.css` (bloco `:root` no topo)
-- Foto: coloque o arquivo em `public/` e preencha `perfil.foto`
+- Foto: `public/foto.jpg` (endereço em `perfil.foto`); para trocar, substitua o arquivo
 
 Depois de mudar dados, rode `npm run curriculo`. O PDF é gerado: não edite
 à mão.

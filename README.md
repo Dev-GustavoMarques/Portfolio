@@ -27,5 +27,6 @@ npm run curriculo  # refaz o PDF (precisa de Python e reportlab)
 | `src/styles.css` | Visual do site e animações |
 | `index.html` | Ponto de entrada do Vite |
 | `public/portfolio.pdf` | Meu currículo em PDF (botão de download no site) |
+| `public/foto.jpg` | Minha foto, mostrada em "Sobre mim" |
 | `public/projetos/` | Capturas de tela dos projetos |
 | `LEIAME.md` | Explicação de como o projeto funciona e onde editar |
