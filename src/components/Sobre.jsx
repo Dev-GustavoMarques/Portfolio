@@ -46,7 +46,9 @@ export default function Sobre() {
           </details>
         </div>
 
-        {perfil.foto ? <img src={perfil.foto} alt={`Foto de ${perfil.nome}`} /> : null}
+        {perfil.foto ? (
+          <img src={perfil.foto} alt={`Foto de ${perfil.nome}`} width="354" height="472" />
+        ) : null}
       </div>
     </Secao>
   )

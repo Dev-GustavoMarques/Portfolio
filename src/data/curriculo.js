@@ -15,7 +15,7 @@ export const perfil = {
     'Estudante de Engenharia de Software e técnico de hardware. Busco estágio em desenvolvimento de software.',
   subtitulo: 'Estudante de Engenharia de Software em São Luís',
   // Para mostrar uma foto em "Sobre mim": coloque o arquivo em public/ e escreva '/foto.jpg'
-  foto: null,
+  foto: '/foto.jpg',
   atualizadoEm: '13 de dezembro de 2026',
   ano: '2026',
   // O PDF fica em public/, então o endereço dele no site é /portfolio.pdf
