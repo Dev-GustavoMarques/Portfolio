@@ -16,7 +16,7 @@ export const perfil = {
   subtitulo: 'Estudante de Engenharia de Software em São Luís',
   // Para mostrar uma foto em "Sobre mim": coloque o arquivo em public/ e escreva '/foto.jpg'
   foto: '/foto.jpg',
-  atualizadoEm: '13 de dezembro de 2026',
+  atualizadoEm: '17 de dezembro de 2026',
   ano: '2026',
   // O PDF fica em public/, então o endereço dele no site é /portfolio.pdf
   curriculo: { arquivo: '/portfolio.pdf', nomeDownload: 'Gustavo-Marques-Portfolio.pdf' },
@@ -95,6 +95,13 @@ export const formacao = {
 // Ordem: da mais recente para a mais antiga (mesma ordem do currículo).
 // "descricao" e "link" são opcionais. "area" agrupa as certificações no PDF.
 export const certificacoes = [
+  {
+    area: 'Programação e web',
+    titulo: 'React Basics',
+    emissor: 'Meta (Coursera)',
+    data: 'Dez/2026',
+    link: 'https://www.coursera.org/account/accomplishments/verify/53EJ2EOOSV8J',
+  },
   {
     area: 'Programação e web',
     titulo: 'Python Basics',
